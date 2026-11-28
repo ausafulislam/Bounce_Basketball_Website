@@ -1,0 +1,580 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOUNCE — Events &amp; Tournaments</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#C94217',
+        'brand-orange-hover': '#B23710',
+        'brand-dark': '#161616',
+        'brand-dark-elevated': '#242424',
+        'muted-ink': '#8C8986',
+        'light-primary': '#AB2E00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D94E22',
+        'light-on-primary-container': '#121212',
+        'light-secondary': '#944932',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD1',
+        'light-on-secondary-container': '#591C09',
+        'light-tertiary': '#161616',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F4',
+        'light-surface-container': '#EFECE9',
+        'light-surface-container-high': '#E6E2DE',
+        'light-on-surface': '#161616',
+        'light-on-surface-variant': '#6B6763',
+        'light-outline': '#8D8884',
+        'light-outline-variant': '#E2DFDC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#D94E22',
+        'dark-on-primary-container': '#121212',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#591C09',
+        'dark-secondary-container': '#76321D',
+        'dark-on-secondary-container': '#FFDBD1',
+        'dark-tertiary': '#FFFFFF',
+        'dark-on-tertiary': '#161616',
+        'dark-surface': '#161616',
+        'dark-surface-container-low': '#1E1E1E',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#303030',
+        'dark-on-surface': '#F5F3F1',
+        'dark-on-surface-variant': '#B5B0AC',
+        'dark-outline': '#736E6A',
+        'dark-outline-variant': '#383533',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Lexend"', 'sans-serif'],
+        'title': ['"Lexend"', 'sans-serif'],
+        'body': ['"Lexend"', 'sans-serif'],
+        'label': ['"Lexend"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['300px', { lineHeight: '250px', letterSpacing: '-4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['72px', { lineHeight: '74px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-xl': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Oswald:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HERO SECTION -->
+    <header class="bg-brand-orange text-light-on-primary relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-gutter-lg pb-gutter-2xl relative">
+
+        <!-- Top Navigation -->
+        <nav aria-label="Primary navigation" class="flex items-center justify-between gap-gutter-md relative z-20">
+          <a href="../bounce-landing/BounceLanding.html" class="font-display text-headline-md uppercase tracking-tight text-light-on-primary">
+            <span data-design-text-token="headline-md">BOUNCE</span>
+          </a>
+
+          <ul class="hidden lg:flex items-center gap-gutter-xl">
+            <li><a href="../bounce-landing/BounceLanding.html" class="font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change"><span data-design-text-token="label-lg">Home</span></a></li>
+            <li><a href="../bounce-about/AboutBounce.html" class="font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change"><span data-design-text-token="label-lg">About</span></a></li>
+            <li>
+              <a href="../bounce-events/BounceEvents.html" aria-current="page" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-primary underline underline-offset-4">
+                <span data-design-text-token="label-lg">Event</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">keyboard_arrow_down</span>
+              </a>
+            </li>
+            <li><a href="../bounce-shop/BounceShop.html" class="font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change"><span data-design-text-token="label-lg">Shop</span></a></li>
+            <li><a href="../bounce-blog/BounceBlog.html" class="font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change"><span data-design-text-token="label-lg">Blog</span></a></li>
+          </ul>
+
+          <div class="flex items-center gap-gutter-md">
+            <a href="../bounce-shop/BounceShop.html" aria-label="Shopping cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary hover:bg-light-surface/10 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">shopping_cart</span>
+              <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-light-surface text-light-primary font-label text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">2</span>
+            </a>
+
+            <a href="../bounce-event-detail/EventDetails.html" data-component-id="button-primary-light" data-component-type="button" data-component-variant="tertiary" class="hidden sm:inline-flex group items-center gap-gutter-md bg-light-surface hover:bg-light-surface-container-low text-light-on-surface rounded-full pl-gutter-lg pr-gutter-xs py-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Start Your Journey</span>
+              <span class="w-9 h-9 rounded-full bg-brand-orange text-light-on-primary inline-flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+              </span>
+            </a>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface/15 text-light-on-primary">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-gutter-md p-gutter-lg rounded-lg bg-brand-dark text-dark-on-surface relative z-30">
+          <ul class="flex flex-col gap-gutter-md">
+            <li><a href="../bounce-landing/BounceLanding.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Home</span></a></li>
+            <li><a href="../bounce-about/AboutBounce.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">About</span></a></li>
+            <li><a href="../bounce-events/BounceEvents.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Event</span></a></li>
+            <li><a href="../bounce-shop/BounceShop.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Shop</span></a></li>
+            <li><a href="../bounce-blog/BounceBlog.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Blog</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Events Hero Header -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end mt-gutter-2xl">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-primary">2025–2026 Circuit</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-primary text-balance">
+              Upcoming Basketball Tournaments.
+            </h1>
+          </div>
+          <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary text-pretty">
+              Compete in sanctioned 3v3 streetball qualifiers, full-court 5v5 championship brackets, and weekend community open runs.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- FEATURED TOURNAMENT SPOTLIGHT -->
+      <section class="bg-light-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch bg-brand-dark text-dark-on-surface rounded-xl overflow-hidden">
+            <div class="lg:col-span-7 relative min-h-80">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9g5V40GTp-iZZyHEoL3wgj0yCdRQm6uxB6x443xLudTD3vtY7RoxIASY4kP96YCU_qsWYHFdNDqj-qfJ6h1eRXO5T5DhzyL7IA1ozmC-JVs_j3sv0Y5P4RWHu1mXB3EH_9CHl-CzpVNMqeAeDWGTyy8QLo5ohmCif81cf5lDeXM19j2n7PQOvP5o4JDLPun5Yt7zwZ5rijg8xMGON8mTHc4DvHb7HHBXArxogjxIXNGXZfDv73Rtmrhs" alt="Packed outdoor night basketball tournament under bright floodlights" class="w-full h-full object-cover object-center">
+              <span data-design-text-token="label-sm" class="absolute top-gutter-lg left-gutter-lg bg-brand-orange text-light-on-primary rounded-full px-gutter-md py-gutter-xs font-label text-label-sm uppercase">Featured Stop</span>
+            </div>
+            <div class="lg:col-span-5 p-gutter-xl md:p-gutter-2xl flex flex-col justify-between gap-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm text-dark-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">21 July 2025</span>
+                  <span>•</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Yogyakarta Arena</span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+                  Downtown Dunk Fest: The Ultimate Showdown!
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  32 invited squads, high-flying dunk contest, and $15,000 in championship prizes under stadium floodlights.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a href="../bounce-event-detail/EventDetails.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="group inline-flex items-center gap-gutter-md bg-brand-orange hover:bg-brand-orange-hover text-light-on-primary rounded-full pl-gutter-lg pr-gutter-xs py-gutter-xs transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">View Details</span>
+                  <span class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface inline-flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                  </span>
+                </a>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">6d 23h left to register</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILTERABLE EVENTS GRID -->
+      <section class="bg-light-surface pb-section">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+
+          <!-- Filter Bar -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg pb-gutter-xl border-b border-light-outline-variant mb-gutter-xl">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter tournaments by category">
+              <button type="button" data-filter="all" class="filter-btn bg-brand-dark text-dark-on-surface rounded-full px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change"><span data-design-text-token="label-md">All Events</span></button>
+              <button type="button" data-filter="3v3" class="filter-btn bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container rounded-full px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change"><span data-design-text-token="label-md">3v3</span></button>
+              <button type="button" data-filter="5v5" class="filter-btn bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container rounded-full px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change"><span data-design-text-token="label-md">5v5</span></button>
+              <button type="button" data-filter="community" class="filter-btn bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container rounded-full px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change"><span data-design-text-token="label-md">Community Events</span></button>
+            </div>
+
+            <div class="relative w-full md:w-72">
+              <span class="material-symbols-outlined text-lg text-light-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="event-search" type="search" placeholder="Search city or event..." aria-label="Search tournaments" class="w-full rounded-full border border-light-outline-variant bg-light-surface pl-10 pr-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-brand-orange focus:ring-0">
+            </div>
+          </div>
+
+          <!-- Event Cards Grid -->
+          <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-xl">
+
+            <!-- Event 1 -->
+            <article data-category="3v3" data-title="downtown dunk fest yogyakarta" class="event-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col justify-between group">
+              <div>
+                <div class="relative h-56 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzC5gK4oT5xKOMckW92_YxfutOriW3LC814sHq-BDN_KtA15wVEhRQ5OnswAfKvwYC7351rVfQXZ0jI8E920UMTc1ujoLwG7ocwtwZRuwP04TUsDwOnnmcNm_TpoaH6z-qnXdq2mxLtZsRRW3fL5saVAks9PCtWeKhHY5XzA0J57peWn9AnX0JBEmXSzTPZTCEUQk4m0o4OdJzRIDdQjn2hIlS6VBgLazltJL67fNqDXA4muapKWoEUYDt5A" alt="Downtown Dunk Fest basketball rim shot" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-md left-gutter-md bg-brand-orange text-light-on-primary rounded-full px-gutter-md py-gutter-xs font-label text-label-sm">Open</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">3v3 Tournament</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">21 Jul 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Downtown Dunk Fest</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Yogyakarta Central Court • 32 Teams</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+                <a href="../bounce-event-detail/EventDetails.html" class="flex-1 inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orange-hover text-light-on-primary rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">Register Now</span></a>
+                <a href="../bounce-event-detail/EventDetails.html" class="inline-flex items-center justify-center border border-light-outline-variant hover:border-brand-dark text-light-on-surface rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">View Details</span></a>
+              </div>
+            </article>
+
+            <!-- Event 2 -->
+            <article data-category="3v3" data-title="concrete classic qualifier los angeles" class="event-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col justify-between group">
+              <div>
+                <div class="relative h-56 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSWOjreCYUIlyNpqVUbGFM1_-Ohc4IvKeT5PmyYIvCc0jUGA-GUjq-E1WIeYDY-pzO0eiVo3S3EqB_MpDJ_9Xg58BBPZY4Cmb_zX30muJBa076Q2tBsi8oEHAof9qMLXn2HhEL-cbc5Gf4t-DbCODj0MnTwYl1L1uh_i28zlpH4X9WEq8DMrcBAOki3moDH61LqN2o_iGHzg3Oiy1B6p75eHUicg-pu8mELUjLQJ3anDS_QLaR2UD2bA" alt="Streetball player driving to the hoop" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-md left-gutter-md bg-brand-orange text-light-on-primary rounded-full px-gutter-md py-gutter-xs font-label text-label-sm">Limited Spots</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">3v3 Qualifier</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">09 Aug 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Concrete Classic Qualifier</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Venice Beach Courts, CA • 24 Teams</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+                <a href="../bounce-event-detail/EventDetails.html" class="flex-1 inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orange-hover text-light-on-primary rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">Register Now</span></a>
+                <a href="../bounce-event-detail/EventDetails.html" class="inline-flex items-center justify-center border border-light-outline-variant hover:border-brand-dark text-light-on-surface rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">View Details</span></a>
+              </div>
+            </article>
+
+            <!-- Event 3 -->
+            <article data-category="5v5" data-title="pacific rim 5v5 championship tokyo" class="event-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col justify-between group">
+              <div>
+                <div class="relative h-56 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDagCwvm0_ULhVFT4-Plf14_r7zWyaqp7nek1Prz-8wnu12sDSkmhj1zgsWfk1qdCepRc9j_cm1B0HH2qc0NafLjH46qUf53WjInljfthzQ-zCr6b6c1O7OHgZKgDwO_KSiQovmjaojFMyR_k4RXWfTYGZV_MCysmOblgBXJUPxjx9RWUUBfXw5v9yG5S2YuitqKJdFKFzu1jOvislvcuBRysvbFbNk_fcxH3Gk_pEZbZderrw_g8tnH-M" alt="Indoor 5v5 basketball championship game" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-md left-gutter-md bg-brand-dark text-dark-on-surface rounded-full px-gutter-md py-gutter-xs font-label text-label-sm">Open</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">5v5 Full Court</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">23 Aug 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Pacific Rim 5v5 Championship</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Shibuya Arena, Tokyo • 16 Squads</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+                <a href="../bounce-event-detail/EventDetails.html" class="flex-1 inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orange-hover text-light-on-primary rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">Register Now</span></a>
+                <a href="../bounce-event-detail/EventDetails.html" class="inline-flex items-center justify-center border border-light-outline-variant hover:border-brand-dark text-light-on-surface rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">View Details</span></a>
+              </div>
+            </article>
+
+            <!-- Event 4 -->
+            <article data-category="community" data-title="sunset altitude camp denver" class="event-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col justify-between group">
+              <div>
+                <div class="relative h-56 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDiBtkWWiJtvgrvzHOq5N8PnoyMeyBAN906Z_XxeljSUgvZ2bqgtfxh70WioNSfmZwKWayv6tf77mD8rSd8e4nmZF-StUxu6plHcfjt_iNR9sxT4r3rOzikJ75FO_7lBKM1UW5woKqLyiU4OI49bIxdfoATo8G6spcZ-qRUpAIBaVTLdiyNzjj8eqJraKrFjE5IMj6C5YP8ptyxeCGTIr7pJyPo8KgOc-sEfae9IGCkxg-GWyooznDnsv41FLJRNC22YQ" alt="Outdoor mountain-view basketball court at sunset" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-md left-gutter-md bg-brand-orange text-light-on-primary rounded-full px-gutter-md py-gutter-xs font-label text-label-sm">Open</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Community Event</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">06 Sep 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Sunset Altitude Open Run</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Red Rocks Ridge Court, CO • All Levels</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+                <a href="../bounce-event-detail/EventDetails.html" class="flex-1 inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orange-hover text-light-on-primary rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">Register Now</span></a>
+                <a href="../bounce-event-detail/EventDetails.html" class="inline-flex items-center justify-center border border-light-outline-variant hover:border-brand-dark text-light-on-surface rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">View Details</span></a>
+              </div>
+            </article>
+
+            <!-- Event 5 -->
+            <article data-category="5v5" data-title="harbor night league seattle" class="event-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col justify-between group">
+              <div>
+                <div class="relative h-56 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrByvGysaA1AGoGTYRfVztJw0o9vsfQAFiMAcRkiTkxTZobaGgr_hh2N1YLMFJkng4KL06LhUI1wuvkCK68XrXBqBKpSQskz63Nj0zKgG14mJgsWcBo2McCD2TwG2S9xBB_ecLRDbhCOVlO1y5SF9gCK5NTUwv8ugI2EFcV2zSxafT8zH5IYewsbUZ0vZl9BRonAfqDVobPV3xEKzYKXc_72Ywk-Xnvfxo-UWizSSw85YHGeNe7oie-WyCNdz6YulJJL" alt="Terracotta outdoor court at golden hour" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-md left-gutter-md bg-brand-dark text-dark-on-surface rounded-full px-gutter-md py-gutter-xs font-label text-label-sm">Sold Out</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">5v5 League</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">19 Sep 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Harbor Night League</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pier 62 Courts, Seattle • 12 Squads</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+                <a href="../bounce-event-detail/EventDetails.html" class="flex-1 inline-flex items-center justify-center bg-brand-dark text-dark-on-surface rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">Join Waitlist</span></a>
+                <a href="../bounce-event-detail/EventDetails.html" class="inline-flex items-center justify-center border border-light-outline-variant hover:border-brand-dark text-light-on-surface rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">View Details</span></a>
+              </div>
+            </article>
+
+            <!-- Event 6 -->
+            <article data-category="community" data-title="youth skills clinic friday" class="event-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col justify-between group">
+              <div>
+                <div class="relative h-56 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrApCGwsbauQyQjkOtldLMDTRGUGyr97GANx_1gJplRXu_KOoUo-o28_RsCANiwBpe1_8TvIC4Hl27gNsliq9gcU5JgMS2mfjRb9Bx-P48_BSPRL5kfAHm6DjOxu5uZAynsym5mlS39kNE6diPe59rJTEusi81oOuCvuxOHDunvHHJU0X3G8HSPxxyWXenmLCjtkAB2clY9pIUZWQA0TLdRYxVSUv3UZs-LG3AIu_TCaYt6vbJKN05i2C2dXEL7Mrg" alt="Community pickup game on terracotta court" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-md left-gutter-md bg-brand-orange text-light-on-primary rounded-full px-gutter-md py-gutter-xs font-label text-label-sm">Free Entry</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Community Event</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">04 Oct 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Citywide Youth Skills Clinic</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sandtown Park, CA • Ages 12–18</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+                <a href="../bounce-event-detail/EventDetails.html" class="flex-1 inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orange-hover text-light-on-primary rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">Register Now</span></a>
+                <a href="../bounce-event-detail/EventDetails.html" class="inline-flex items-center justify-center border border-light-outline-variant hover:border-brand-dark text-light-on-surface rounded-full py-gutter-sm px-gutter-md font-label text-label-md transition-colors"><span data-design-text-token="label-md">View Details</span></a>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Empty State (hidden unless no matches) -->
+          <div id="events-empty" class="hidden bg-light-surface-container-low rounded-xl p-gutter-2xl text-center flex-col items-center gap-gutter-md mt-gutter-xl">
+            <span class="w-12 h-12 rounded-full bg-brand-orange text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">sports_basketball</span>
+            </span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">No tournaments match your filter</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md mx-auto">
+              Try clearing your search or switching back to All Events to view upcoming 3v3, 5v5, and community brackets.
+            </p>
+            <button id="reset-filters-btn" type="button" class="inline-flex items-center gap-gutter-sm bg-brand-dark text-dark-on-surface rounded-full px-gutter-lg py-gutter-sm font-label text-label-md">
+              <span data-design-text-token="label-md">Reset Filters</span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="bg-brand-dark text-dark-on-surface pt-section pb-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-gutter-2xl border-b border-dark-outline-variant">
+
+          <div class="lg:col-span-4 flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md uppercase text-dark-on-surface tracking-tight">BOUNCE</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-xs text-pretty">
+                Get ready for fast breaks, buzzer beaters, and slam dunks that shake the rim. Follow live updates and see which team dominates the court this season.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Social media</span>
+              <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-sm">
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Facebook</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Instagram</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Youtube</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Dribbble</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">LinkedIn</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col items-start gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Pages</h3>
+            <a href="../bounce-landing/BounceLanding.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Home</span></a>
+            <a href="../bounce-about/AboutBounce.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">About</span></a>
+            <a href="../bounce-events/BounceEvents.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Event</span></a>
+            <a href="../bounce-shop/BounceShop.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Shop</span></a>
+            <a href="../bounce-blog/BounceBlog.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Blog</span></a>
+          </div>
+
+          <div class="lg:col-span-3 grid grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-lg">
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Address</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">476 Sandtown, California 94001, USA</p>
+              </div>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Phone</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">(888) 456 7890</p>
+              </div>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Email</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">hello@bouncehoops.com</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Utility pages</h3>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">License</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">Changelog</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">Password protected</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">404</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">Style guide</span></a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <div class="relative rounded-lg overflow-hidden h-52 bg-dark-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzgDXxxybjk3SZHIJqKgZumlYnj15_b92PTur2R1xzT78XG7hXNwooVtPXRvGDg1bQ4wEowTmii3Qh5kbpeaKexYDNKbJLhJODpc7ghikBT_XLOMiD4B6wpegVSJf34FUPUJgTRzMRCDfi3mIAYGt-zduXGwOZBiF9w_J7KhT7QfEephwlPZDa0Q81UUa5A8L6jqdzqD7Gp7ut7Wc2_bz2opQo5R2u67c9JKmCRerU8Fij_K18KA9VKyI" alt="Urban outdoor basketball hoop at golden hour" class="w-full h-full object-cover">
+              <a href="../bounce-event-detail/EventDetails.html" class="group absolute bottom-gutter-md left-gutter-md inline-flex items-center gap-gutter-md bg-light-surface hover:bg-light-surface-container-low text-light-on-surface rounded-full pl-gutter-md pr-gutter-xs py-gutter-xs transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Contact Us</span>
+                <span class="w-7 h-7 rounded-full bg-brand-orange text-light-on-primary inline-flex items-center justify-center transition-transform duration-state-change group-hover:translate-x-0.5">
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-gutter-lg pb-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-dark-on-surface-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 BOUNCE. All Rights Reserved.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">International Basketball Tournament Series</p>
+        </div>
+
+        <div class="relative pt-gutter-md overflow-hidden select-none pointer-events-none text-center" aria-hidden="true">
+          <span class="block font-display text-display-lg lg:text-display-xl uppercase text-dark-on-surface/50 tracking-tight leading-none">BOUNCE</span>
+          <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-brand-dark via-brand-dark/80 to-transparent"></div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var hidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', hidden ? 'true' : 'false');
+        });
+      }
+
+      var activeFilter = 'all';
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('.event-card');
+      var searchInput = document.getElementById('event-search');
+      var emptyBox = document.getElementById('events-empty');
+      var resetBtn = document.getElementById('reset-filters-btn');
+
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          var title = card.getAttribute('data-title') || '';
+          var matchCat = activeFilter === 'all' || cat === activeFilter;
+          var matchQuery = !q || title.indexOf(q) !== -1;
+          if (matchCat && matchQuery) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        if (emptyBox) {
+          if (visible === 0) {
+            emptyBox.classList.remove('hidden');
+            emptyBox.classList.add('flex');
+          } else {
+            emptyBox.classList.add('hidden');
+            emptyBox.classList.remove('flex');
+          }
+        }
+      }
+
+      filterBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeFilter = b.getAttribute('data-filter');
+          filterBtns.forEach(function (other) {
+            other.classList.remove('bg-brand-dark', 'text-dark-on-surface');
+            other.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          b.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+          b.classList.add('bg-brand-dark', 'text-dark-on-surface');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          activeFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          filterBtns[0].click();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOUNCE — Official Gear Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#C94217',
+        'brand-orange-hover': '#B23710',
+        'brand-dark': '#161616',
+        'brand-dark-elevated': '#242424',
+        'muted-ink': '#8C8986',
+        'light-primary': '#AB2E00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D94E22',
+        'light-on-primary-container': '#121212',
+        'light-secondary': '#944932',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD1',
+        'light-on-secondary-container': '#591C09',
+        'light-tertiary': '#161616',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F4',
+        'light-surface-container': '#EFECE9',
+        'light-surface-container-high': '#E6E2DE',
+        'light-on-surface': '#161616',
+        'light-on-surface-variant': '#6B6763',
+        'light-outline': '#8D8884',
+        'light-outline-variant': '#E2DFDC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#D94E22',
+        'dark-on-primary-container': '#121212',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#591C09',
+        'dark-secondary-container': '#76321D',
+        'dark-on-secondary-container': '#FFDBD1',
+        'dark-tertiary': '#FFFFFF',
+        'dark-on-tertiary': '#161616',
+        'dark-surface': '#161616',
+        'dark-surface-container-low': '#1E1E1E',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#303030',
+        'dark-on-surface': '#F5F3F1',
+        'dark-on-surface-variant': '#B5B0AC',
+        'dark-outline': '#736E6A',
+        'dark-outline-variant': '#383533',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Lexend"', 'sans-serif'],
+        'title': ['"Lexend"', 'sans-serif'],
+        'body': ['"Lexend"', 'sans-serif'],
+        'label': ['"Lexend"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['300px', { lineHeight: '250px', letterSpacing: '-4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['72px', { lineHeight: '74px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-xl': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Oswald:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHOP HERO SECTION -->
+    <header class="bg-brand-orange text-light-on-primary relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-gutter-lg pb-gutter-2xl relative">
+
+        <!-- Top Navigation -->
+        <nav aria-label="Primary navigation" class="flex items-center justify-between gap-gutter-md relative z-20">
+          <a href="../bounce-landing/BounceLanding.html" class="font-display text-headline-md uppercase tracking-tight text-light-on-primary">
+            <span data-design-text-token="headline-md">BOUNCE</span>
+          </a>
+
+          <ul class="hidden lg:flex items-center gap-gutter-xl">
+            <li><a href="../bounce-landing/BounceLanding.html" class="font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change"><span data-design-text-token="label-lg">Home</span></a></li>
+            <li><a href="../bounce-about/AboutBounce.html" class="font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change"><span data-design-text-token="label-lg">About</span></a></li>
+            <li>
+              <a href="../bounce-events/BounceEvents.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change">
+                <span data-design-text-token="label-lg">Event</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">keyboard_arrow_down</span>
+              </a>
+            </li>
+            <li><a href="../bounce-shop/BounceShop.html" aria-current="page" class="font-label text-label-lg text-light-on-primary underline underline-offset-4"><span data-design-text-token="label-lg">Shop</span></a></li>
+            <li><a href="../bounce-blog/BounceBlog.html" class="font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change"><span data-design-text-token="label-lg">Blog</span></a></li>
+          </ul>
+
+          <div class="flex items-center gap-gutter-md">
+            <a href="#catalog" aria-label="Shopping cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary hover:bg-light-surface/10 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">shopping_cart</span>
+              <span id="cart-count" class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-light-surface text-light-primary font-label text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">2</span>
+            </a>
+
+            <a href="#catalog" data-component-id="button-primary-light" data-component-type="button" data-component-variant="tertiary" class="hidden sm:inline-flex group items-center gap-gutter-md bg-light-surface hover:bg-light-surface-container-low text-light-on-surface rounded-full pl-gutter-lg pr-gutter-xs py-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Shop Collection</span>
+              <span class="w-9 h-9 rounded-full bg-brand-orange text-light-on-primary inline-flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+              </span>
+            </a>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface/15 text-light-on-primary">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-gutter-md p-gutter-lg rounded-lg bg-brand-dark text-dark-on-surface relative z-30">
+          <ul class="flex flex-col gap-gutter-md">
+            <li><a href="../bounce-landing/BounceLanding.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Home</span></a></li>
+            <li><a href="../bounce-about/AboutBounce.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">About</span></a></li>
+            <li><a href="../bounce-events/BounceEvents.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Event</span></a></li>
+            <li><a href="../bounce-shop/BounceShop.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Shop</span></a></li>
+            <li><a href="../bounce-blog/BounceBlog.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Blog</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Shop Hero Editorial -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end mt-gutter-2xl">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-primary">Season 04 Drop</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-primary text-balance">
+              Court-Tested Gear &amp; Apparel.
+            </h1>
+          </div>
+          <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary text-pretty">
+              Engineered for outdoor blacktop and indoor hardwood—breathable mesh jerseys, pro-grip leather basketballs, and travel-ready bags.
+            </p>
+            <a href="#catalog" data-component-id="button-primary-light" data-component-type="button" data-component-variant="tertiary" class="group inline-flex items-center gap-gutter-md bg-light-surface hover:bg-light-surface-container-low text-light-on-surface rounded-full pl-gutter-lg pr-gutter-xs py-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Browse All Gear</span>
+              <span class="w-9 h-9 rounded-full bg-brand-orange text-light-on-primary inline-flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- PRODUCT CATALOG SECTION -->
+      <section id="catalog" class="bg-light-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+
+          <!-- Category Filter & Sort Bar -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg pb-gutter-xl border-b border-light-outline-variant mb-gutter-xl">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter products by category">
+              <button type="button" data-cat="all" class="shop-filter-btn bg-brand-dark text-dark-on-surface rounded-full px-gutter-lg py-gutter-sm font-label text-label-md transition-colors"><span data-design-text-token="label-md">All Gear</span></button>
+              <button type="button" data-cat="jerseys" class="shop-filter-btn bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container rounded-full px-gutter-lg py-gutter-sm font-label text-label-md transition-colors"><span data-design-text-token="label-md">Jerseys</span></button>
+              <button type="button" data-cat="basketballs" class="shop-filter-btn bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container rounded-full px-gutter-lg py-gutter-sm font-label text-label-md transition-colors"><span data-design-text-token="label-md">Basketballs</span></button>
+              <button type="button" data-cat="apparel" class="shop-filter-btn bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container rounded-full px-gutter-lg py-gutter-sm font-label text-label-md transition-colors"><span data-design-text-token="label-md">Apparel</span></button>
+              <button type="button" data-cat="accessories" class="shop-filter-btn bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container rounded-full px-gutter-lg py-gutter-sm font-label text-label-md transition-colors"><span data-design-text-token="label-md">Accessories</span></button>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <label for="shop-sort" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Sort:</label>
+              <select id="shop-sort" class="rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface focus:border-brand-orange focus:ring-0">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+
+            <!-- Product 1 -->
+            <article data-cat="jerseys" data-price="78" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDgKp9jYTBr-3xCdqMl-seb4Z7DUm8NGkAzeBCPE9U0Cob3HfPhfolThEuwpPK5C3gVF1Jy9KAgfvabi38R12JXaRcncWx1ngPLN-ilRmOaYJltCvdW7uS8Y5-SnWiTyxPYoKm0BQQEZq0cfBkE3fXjIMmPbVJewPgD_D1J4IluzfumE13zqv40gNmhBvA6lqpCCwgUi_p_S3kvRaIrzogSGVv0uYL_LlexcprEl9gvFS_lImxBUhfGOHkzDdwCw" alt="BOUNCE Reversible Mesh Jersey" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Jerseys</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Reversible Mesh Jersey</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Breathable pro-mesh • Dual-colorway</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$78</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article data-cat="basketballs" data-price="95" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA79WXeaieFPn2SQqQ2mat3G5ndp6H_WaDQPAJHG0aWQewkv-2LFdMSOOw0AkQ-jJEBiMUTmyeSIsEegyzRjcWKVEJ7Z3YDy3EPVE4clVV5GX5u_NwGB1h_wzUVk_UWoOu-TpA-KtE3x-wPOORr2uvS7b21Y9X4RbTuOmXmo4ziOxNBER215qk52Vw5g-4fIlwKGI7yp8Xkidig0Um5_R2dQb4X7PHZ8Y8euTS2nuuBfR6BqzZJS1gg-g" alt="BOUNCE Pro Leather Game Ball" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Basketballs</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Pro Leather Game Ball</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Composite leather • Deep pebble grip</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$95</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article data-cat="apparel" data-price="110" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAu3CeaIOKAWy9MgOpnfdJI-yLUi4AHZRf5Kc6p5Vpjj5yskzyrspHM4sebp__UWUqitRJJzppSl_4H0wVzh6Wbb4ht_XhmIwjRPHzB4yMyS0Ya0ACxz-z88_FjKdEBcxgmdPHCytd8DcvC-fKdpYDmnwqVnduTNYI3q4JTNHtFhbZLZUoZyD8bY0tKYxlOqcm17k8u32F2TJOn5dpWA629ng08QAabaXrXy9NyALKMMUv5x78lPl5NQ7D8DYSeMeol" alt="BOUNCE Heavyweight Court Hoodie" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Apparel</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Heavyweight Hoodie</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">420gsm French terry • Relaxed cut</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$110</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article data-cat="accessories" data-price="135" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYjFcqPgac-qSbCxaw_64wVnkvIFTWJHi12GLjptoVMpcheUWhiILQOXa2Lm1P_im4LPdD9xAH4RNl_RBJ3fJMiQ61XFExkjeCV99q19n7T72JGS6RRAUopRNxn9xW0CwdI1hBoOD0YC4dITliUKqRgka_RoaQPtextGPvGA6pyvdOjqPVi6Xye6MkTnW2UTPlHZqHW8l6iBs7lquasKiUTJV9daKqSy64WLMb9gC4NMb5pBNRlbNvUharrw" alt="BOUNCE Ballistic Court Duffel Bag" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Accessories</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Ballistic Court Duffel</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">45L travel pack • Vented shoe pocket</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$135</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 5 -->
+            <article data-cat="jerseys" data-price="125" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhabK3uTUX1R_jpNtVIOr-bYZAKtSj5iy9BHmYyoR4ZcE9wr3AIKpX6GPrRSE7THSPFQLpN1ZeTtSkix-c3H2L9p7ti1mOi9cywrnDELu6tHwWMqIyNzrzzU6-aEPKMmKXSO0OH0ueGa4Q1W-svVvcpcCUP5MlCRjZqd89Qc2-1p0ca_8xFCkLwmzVqoxVMgNPqjep77K_rkiTSBESJsdONqvPhREj371tUm6L-6JBN0mBeE6ie9Mt9ERwE3w" alt="BOUNCE 5v5 Team Uniform Kit" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Jerseys</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">5v5 Team Uniform Kit</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Jersey + shorts • Custom numbering</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$125</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 6 -->
+            <article data-cat="jerseys" data-price="78" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1nbyBImqbox1bssb-R0SeIA24hp-E8f04BZsGHmsPSgQMHNWjzTMTuPxbJ7ur_CYsf6Uc47Mk7q7HKy4IZWErMGUNmrIjgx4SmlNBLtbelVjVF5PT_S-Ttnf33uwa3NkKw-Rc1Xj6wfzIZ9ptQuPeKBHRPFlFA-oD2QNT7pKp88kufmjdo4fS8uXWioLLvv-f9VAPKU9A9QutvRbt_g5nYJM3mjwfFVXKrVLOMyQYBQvSSDb6dBo6oYqi2ucI" alt="BOUNCE Away Mesh Jersey" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Jerseys</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Away Mesh Jersey</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Crisp white • Sweat-wicking knit</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$78</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 7 -->
+            <article data-cat="apparel" data-price="54" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnXMxCdW6hc8XNX1QV7bM0VcdFXxFIZrdV-zKnFkTNI3NfwcyZGF9un5UYq7MQzMA2vP4yHNHmgyrGAg--nw5pYVKuLCicGZWtM8_I0HUF6vXm5kE5-HdQulCZllQDbSIJWaqV_qApZ4vUmqA4cLrh9oeK-brlhz_DldXz0nPBUVCtzGkfLC94xSFnyAyxxM_frWB-CodSb7mtr_kH1bD69WR8RBHkfj0b_OiolnCRpsjhAyPZ20zbVpWkSQ" alt="BOUNCE Pro Court Mesh Shorts" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Apparel</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Pro Court Mesh Shorts</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">7-inch inseam • Zippered pockets</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$54</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 8 -->
+            <article data-cat="apparel" data-price="48" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQK98kYv-5mlW9KYA620KmInPtZMFLoJ-fkA6BFfG3Wk0aJ1u_n4ZGXvVZnEWWpk_tkgfb1_tgJXbitcpdBDwtvS9KutBx6U5ae5qXm4JqxqONE71RBZqZJkmfyliu70lSumfhnB8MH99U6hI9x4ga5Y4f5Weg6PpmrJ3GxuCxyP8-falNiIvA6uejpeG47Q5J9fEKVYdO6pjLq2sKDDOMO6AuZTdHsnIe6YeKvTufzdcbx4M1BbklDZabTaKC" alt="BOUNCE Warm-Up Shooting Tee" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Apparel</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Warm-Up Shooting Tee</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Compression stretch • Quick-dry</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$48</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 9 -->
+            <article data-cat="apparel" data-price="92" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVzKcdWZFGzK6Knw0Z7lue5xwoOcsmMeIizMeJzyoDb_IcJAFzudy_q82WxffSgRXkUgW_2jXF4c3QWf4dwqmexV9iij0SFZm4q5lz-BPZsD_9wbplGW-7Pcg8LrcEbPPImP7EtKEi7oLE00DULb-CVxcFmDpH1HxTAjP1DCsZpuxTau8qaVlicxXVxBuAcBt-PdGGac00LIdTy-8Kq-BYRsNo5NKDHDKi7vz9oqgJDLmaxOFciMjE0oAKQhQ" alt="BOUNCE Fleece Court Crewneck" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Apparel</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Fleece Court Crewneck</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Brushed cotton • Embroidered crest</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$92</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 10 -->
+            <article data-cat="accessories" data-price="22" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUSq0D-mfdcZNs9le8fLB48vBBgWNXsNY4Lb69kn46KWNl5kT2btTVMeVirqRA-kiKM9J8GiPD50asNaz_CK_GsYeadt64ILdGDTkFjdzJDVfGCdKgxPkE_qy9AmdZ3MpBwbJA3uM_5dP_D0hzYourXgRYpxB15RmKuiprVb9Q1oh1RiaeJ9ixkVb8qeGsAHXpqbtHVO710OzysqYJQFxPQbib0dXzS3aszeHi1C0qZV3vFY9WO474fQhN" alt="BOUNCE Cushioned Crew Socks" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Accessories</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Cushioned Crew Socks</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Arch compression • Heel padding</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$22</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 11 -->
+            <article data-cat="accessories" data-price="118" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZXiy-Vv0G0l_uWH2ZLIv37SIm2la4P6Alk_3QTQrbKTINQ5TImuMXZrBTWC36vsXciskeWO7xe9HX2w_gDJd0JxXL8SnDt_QemGG8SXDoXhNSksGY0hCvd4vB5yo-NweS1Iz5dHUBL5XWMOB8Ou1SaFJww6akYGKhEjIRD8LLnmSV1DVn9PUxyVVJwcwIU4KYQdCHyF8nMJ1bSZfrabS7flzDXxv71HraKuY1alw8N9EXdJOoj9zbx4sl6tUzb4Q" alt="BOUNCE Court Gear Backpack" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Accessories</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Court Gear Backpack</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ball sleeve • Laptop compartment</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$118</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product 12 -->
+            <article data-cat="accessories" data-price="34" class="product-card bg-light-surface-container-low rounded-xl p-gutter-md border border-light-outline-variant hover:border-brand-orange transition-colors transition-transform duration-surface-enter hover:-translate-y-0.5 flex flex-col justify-between gap-gutter-md h-full group">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative rounded-lg overflow-hidden bg-light-surface aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJruFGIh8VEdsgg-P_Ff1ctbdc7X3hUANXySI3CaaMG8XWgj-cSHdNRIBpjPn2dWD9VGSb5hTEe2c-fWxcUAA1QS1DjArw32PFa_rgwBsGFxqJ72rN62oobKDa_Uf1-bqxZn0kAHl9X0GTGwlntSWImZsttpDC3wQyxtARwSbzcArE7sdC25YvhIZKn1zhRC7HmK8c_7V-xiRS9G61h37AByl6pkR0y3AgkUX2vDSGzsZqWQvU3wS9WUzy" alt="BOUNCE Shooter Sleeve and Headband Kit" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <span data-design-text-token="label-sm" class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm uppercase tracking-wider">Accessories</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Shooter Sleeve Kit</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Compression sleeve + headband</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">$34</span>
+                <button type="button" class="add-to-cart-btn h-11 inline-flex items-center gap-gutter-sm bg-brand-dark hover:bg-brand-orange text-dark-on-surface rounded-full px-gutter-lg font-label text-label-md transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Add to Cart</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PROMOTIONAL COLLECTION BANNER -->
+      <section class="bg-brand-orange py-section text-light-on-primary">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="bg-light-surface text-light-on-surface rounded-xl p-gutter-xl md:p-gutter-2xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col items-start gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Team Outfitting</span>
+              <h2 data-design-text-token="headline-xl" class="font-headline text-headline-xl-mobile md:text-headline-xl text-light-on-surface text-balance">
+                Outfit your full 5v5 squad
+                <span class="text-muted-ink">with custom-numbered tournament kits.</span>
+              </h2>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a href="../bounce-events/BounceEvents.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="group inline-flex items-center gap-gutter-md bg-brand-orange hover:bg-brand-orange-hover text-light-on-primary rounded-full pl-gutter-lg pr-gutter-xs py-gutter-xs transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Explore Squad Packs</span>
+                  <span class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface inline-flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                  </span>
+                </a>
+                <a href="../bounce-landing/BounceLanding.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline underline-offset-4">
+                  <span data-design-text-token="label-lg">Continue Exploring</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5 rounded-lg overflow-hidden h-64 md:h-72 bg-brand-dark">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjzShCt67-JfCtIUMSHiVtAH4j-lMpGL7DXAnA0lAKgmZIw8amgY21y1h7NlsdVLn9vaP19aOs_QZeHKS3C_R6ctS_QqdWb9WtP874Ko8TYRgLrGWvvdcC5MEZoVpYeabMnoi9Bl6xpf0xokmQtlCVygEqBtVY3XEctN15XhQr7-p9X3S5jCiAyVGy1DPZ1L1WzUbu0Pv-TtYlVdlZaK8kSeqbhf42ydfBZFV_949vIURjLHuFM_yBs6D2QWvP" alt="Five basketball players wearing matching burnt-orange and charcoal custom-numbered BOUNCE team uniforms" class="w-full h-full object-cover object-center">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="bg-brand-dark text-dark-on-surface pt-section pb-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-gutter-2xl border-b border-dark-outline-variant">
+
+          <div class="lg:col-span-4 flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md uppercase text-dark-on-surface tracking-tight">BOUNCE</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-xs text-pretty">
+                Get ready for fast breaks, buzzer beaters, and slam dunks that shake the rim. Follow live updates and see which team dominates the court this season.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Social media</span>
+              <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-sm">
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Facebook</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Instagram</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Youtube</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Dribbble</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">LinkedIn</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col items-start gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Pages</h3>
+            <a href="../bounce-landing/BounceLanding.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Home</span></a>
+            <a href="../bounce-about/AboutBounce.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">About</span></a>
+            <a href="../bounce-events/BounceEvents.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Event</span></a>
+            <a href="../bounce-shop/BounceShop.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Shop</span></a>
+            <a href="../bounce-blog/BounceBlog.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Blog</span></a>
+          </div>
+
+          <div class="lg:col-span-3 grid grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-lg">
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Address</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">476 Sandtown, California 94001, USA</p>
+              </div>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Phone</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">(888) 456 7890</p>
+              </div>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Email</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">hello@bouncehoops.com</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Utility pages</h3>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">License</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">Changelog</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">Password protected</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">404</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">Style guide</span></a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <div class="relative rounded-lg overflow-hidden h-52 bg-dark-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzgDXxxybjk3SZHIJqKgZumlYnj15_b92PTur2R1xzT78XG7hXNwooVtPXRvGDg1bQ4wEowTmii3Qh5kbpeaKexYDNKbJLhJODpc7ghikBT_XLOMiD4B6wpegVSJf34FUPUJgTRzMRCDfi3mIAYGt-zduXGwOZBiF9w_J7KhT7QfEephwlPZDa0Q81UUa5A8L6jqdzqD7Gp7ut7Wc2_bz2opQo5R2u67c9JKmCRerU8Fij_K18KA9VKyI" alt="Urban outdoor basketball hoop at golden hour" class="w-full h-full object-cover">
+              <a href="../bounce-events/BounceEvents.html" class="group absolute bottom-gutter-md left-gutter-md inline-flex items-center gap-gutter-md bg-light-surface hover:bg-light-surface-container-low text-light-on-surface rounded-full pl-gutter-md pr-gutter-xs py-gutter-xs transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Contact Us</span>
+                <span class="w-7 h-7 rounded-full bg-brand-orange text-light-on-primary inline-flex items-center justify-center transition-transform duration-state-change group-hover:translate-x-0.5">
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-gutter-lg pb-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-dark-on-surface-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 BOUNCE. All Rights Reserved.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">International Basketball Tournament Series</p>
+        </div>
+
+        <div class="relative pt-gutter-md overflow-hidden select-none pointer-events-none text-center" aria-hidden="true">
+          <span class="block font-display text-display-lg lg:text-display-xl uppercase text-dark-on-surface/50 tracking-tight leading-none">BOUNCE</span>
+          <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-brand-dark via-brand-dark/80 to-transparent"></div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var hidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', hidden ? 'true' : 'false');
+        });
+      }
+
+      var cartBadge = document.getElementById('cart-count');
+      var count = 2;
+      document.querySelectorAll('.add-to-cart-btn').forEach(function (addBtn) {
+        addBtn.addEventListener('click', function () {
+          count += 1;
+          if (cartBadge) cartBadge.textContent = String(count);
+          var label = addBtn.querySelector('span');
+          if (label) {
+            label.textContent = 'Added';
+            setTimeout(function () { label.textContent = 'Add to Cart'; }, 1200);
+          }
+        });
+      });
+
+      var filterBtns = document.querySelectorAll('.shop-filter-btn');
+      var cards = document.querySelectorAll('.product-card');
+      filterBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var cat = b.getAttribute('data-cat');
+          filterBtns.forEach(function (other) {
+            other.classList.remove('bg-brand-dark', 'text-dark-on-surface');
+            other.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          b.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+          b.classList.add('bg-brand-dark', 'text-dark-on-surface');
+          cards.forEach(function (c) {
+            if (cat === 'all' || c.getAttribute('data-cat') === cat) {
+              c.classList.remove('hidden');
+            } else {
+              c.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      var sortSelect = document.getElementById('shop-sort');
+      var grid = document.getElementById('product-grid');
+      if (sortSelect && grid) {
+        sortSelect.addEventListener('change', function () {
+          var items = Array.prototype.slice.call(cards);
+          items.sort(function (a, b) {
+            var pa = Number(a.getAttribute('data-price'));
+            var pb = Number(b.getAttribute('data-price'));
+            if (sortSelect.value === 'price-asc') return pa - pb;
+            if (sortSelect.value === 'price-desc') return pb - pa;
+            return 0;
+          });
+          items.forEach(function (item) { grid.appendChild(item); });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

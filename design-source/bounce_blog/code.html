@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOUNCE — The Bounce Journal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#C94217',
+        'brand-orange-hover': '#B23710',
+        'brand-dark': '#161616',
+        'brand-dark-elevated': '#242424',
+        'muted-ink': '#8C8986',
+        'light-primary': '#AB2E00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D94E22',
+        'light-on-primary-container': '#121212',
+        'light-secondary': '#944932',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD1',
+        'light-on-secondary-container': '#591C09',
+        'light-tertiary': '#161616',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F4',
+        'light-surface-container': '#EFECE9',
+        'light-surface-container-high': '#E6E2DE',
+        'light-on-surface': '#161616',
+        'light-on-surface-variant': '#6B6763',
+        'light-outline': '#8D8884',
+        'light-outline-variant': '#E2DFDC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#D94E22',
+        'dark-on-primary-container': '#121212',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#591C09',
+        'dark-secondary-container': '#76321D',
+        'dark-on-secondary-container': '#FFDBD1',
+        'dark-tertiary': '#FFFFFF',
+        'dark-on-tertiary': '#161616',
+        'dark-surface': '#161616',
+        'dark-surface-container-low': '#1E1E1E',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#303030',
+        'dark-on-surface': '#F5F3F1',
+        'dark-on-surface-variant': '#B5B0AC',
+        'dark-outline': '#736E6A',
+        'dark-outline-variant': '#383533',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Lexend"', 'sans-serif'],
+        'title': ['"Lexend"', 'sans-serif'],
+        'body': ['"Lexend"', 'sans-serif'],
+        'label': ['"Lexend"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['300px', { lineHeight: '250px', letterSpacing: '-4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['72px', { lineHeight: '74px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-xl': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Oswald:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HERO SECTION -->
+    <header class="bg-brand-orange text-light-on-primary relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-gutter-lg pb-gutter-2xl relative">
+
+        <!-- Top Navigation -->
+        <nav aria-label="Primary navigation" class="flex items-center justify-between gap-gutter-md relative z-20">
+          <a href="../bounce-landing/BounceLanding.html" class="font-display text-headline-md uppercase tracking-tight text-light-on-primary">
+            <span data-design-text-token="headline-md">BOUNCE</span>
+          </a>
+
+          <ul class="hidden lg:flex items-center gap-gutter-xl">
+            <li><a href="../bounce-landing/BounceLanding.html" class="font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change"><span data-design-text-token="label-lg">Home</span></a></li>
+            <li><a href="../bounce-about/AboutBounce.html" class="font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change"><span data-design-text-token="label-lg">About</span></a></li>
+            <li>
+              <a href="../bounce-events/BounceEvents.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change">
+                <span data-design-text-token="label-lg">Event</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">keyboard_arrow_down</span>
+              </a>
+            </li>
+            <li><a href="../bounce-shop/BounceShop.html" class="font-label text-label-lg text-light-on-primary hover:opacity-80 transition-opacity duration-state-change"><span data-design-text-token="label-lg">Shop</span></a></li>
+            <li><a href="../bounce-blog/BounceBlog.html" aria-current="page" class="font-label text-label-lg text-light-on-primary underline underline-offset-4"><span data-design-text-token="label-lg">Blog</span></a></li>
+          </ul>
+
+          <div class="flex items-center gap-gutter-md">
+            <a href="../bounce-shop/BounceShop.html" aria-label="Shopping cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary hover:bg-light-surface/10 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">shopping_cart</span>
+              <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-light-surface text-light-primary font-label text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">2</span>
+            </a>
+
+            <a href="../bounce-events/BounceEvents.html" data-component-id="button-primary-light" data-component-type="button" data-component-variant="tertiary" class="hidden sm:inline-flex group items-center gap-gutter-md bg-light-surface hover:bg-light-surface-container-low text-light-on-surface rounded-full pl-gutter-lg pr-gutter-xs py-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Start Your Journey</span>
+              <span class="w-9 h-9 rounded-full bg-brand-orange text-light-on-primary inline-flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+              </span>
+            </a>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface/15 text-light-on-primary">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-gutter-md p-gutter-lg rounded-lg bg-brand-dark text-dark-on-surface relative z-30">
+          <ul class="flex flex-col gap-gutter-md">
+            <li><a href="../bounce-landing/BounceLanding.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Home</span></a></li>
+            <li><a href="../bounce-about/AboutBounce.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">About</span></a></li>
+            <li><a href="../bounce-events/BounceEvents.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Event</span></a></li>
+            <li><a href="../bounce-shop/BounceShop.html" class="block font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Shop</span></a></li>
+            <li><a href="../bounce-blog/BounceBlog.html" class="block font-label text-label-lg text-brand-orange"><span data-design-text-token="label-lg">Blog</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Editorial Blog Hero -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end mt-gutter-2xl">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-primary">Editorial / Volume 04</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-primary text-balance">
+              The Bounce Journal
+            </h1>
+          </div>
+          <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary text-pretty">
+              Dispatches from the concrete and hardwood—player profiles, tournament breakdowns, training blueprints, and the streetball culture shaping every stop.
+            </p>
+            <a href="#featured-story" data-component-id="button-primary-light" data-component-type="button" data-component-variant="tertiary" class="group inline-flex items-center gap-gutter-md bg-light-surface hover:bg-light-surface-container-low text-light-on-surface rounded-full pl-gutter-lg pr-gutter-xs py-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Read Latest Issue</span>
+              <span class="w-9 h-9 rounded-full bg-brand-orange text-light-on-primary inline-flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Cover Photography -->
+        <div class="mt-gutter-xl rounded-xl overflow-hidden bg-brand-dark h-72 sm:h-96 lg:h-[440px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGKHolxvSVwGjqNed45LL4EaeFcvV6JGZaAScgxZLR1PUvdyN3nkYAOndeF72DYa0Y2y0Fy3DWs6LO5ZTcM7BHU41iRIC77AWbjb7lObpdRkvc7UvwVCsHDPJIndrn9HBQExOvKtU30DbAywQ4p5-LuG8PKDhZaKRF-d2OyhVGwfjWIrExreKESyYwz51ANmLPPewdgMVDCgGC0-gJFdoB5fhc7QiWJ8RaFFxty_c7jezmN1ueU_VtaZBk" alt="Basketball player lacing up sneakers on an outdoor concrete court at golden hour" class="w-full h-full object-cover object-center">
+        </div>
+
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- FEATURED ARTICLE -->
+      <section id="featured-story" class="bg-light-surface pt-section pb-gutter-2xl">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <article class="bg-brand-dark text-dark-on-surface rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-7 relative min-h-72 lg:min-h-[420px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbWqgq9VPt3wl2oQX1Y_H6x7cZC5ioEM3E__WNHv6Qo_1uiLIIdYEjL7pZqqNehGWx9TAr2EUH_yvksggZfaJN-9PyhlgY0jJCFLzaVoEPbhfCEqWABDR_AAKkUuFj8uSr6u3ZVXgsk_dX7j2ZIjSVOaHoMkDw0D_RYvErc1AzNhR6gQ3KLfoqJfJE0fI5ypMkBPApJXqU_ZdNgMjimZVgB6Aicq72Ub0o3cbChuxn4pPu-Z3M1HJPXjH49DtkdA" alt="Packed night streetball tournament court under warm stadium floodlights" class="w-full h-full object-cover">
+              <span data-design-text-token="label-sm" class="absolute top-gutter-lg left-gutter-lg px-gutter-md py-gutter-xs rounded-full bg-brand-orange text-light-on-primary font-label text-label-sm uppercase tracking-wider">
+                Featured Story
+              </span>
+            </div>
+            <div class="lg:col-span-5 p-gutter-xl md:p-gutter-2xl flex flex-col justify-between gap-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm font-label text-label-sm text-dark-primary uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Basketball Culture</span>
+                  <span aria-hidden="true">•</span>
+                  <span data-design-text-token="label-sm" class="text-dark-on-surface-variant">14 Jul 2025</span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+                  Under the Floodlights: How Night Streetball Rebuilt the City Circuit
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Inside the rise of midnight 3v3 qualifiers—from neighbourhood blacktop rivalries to 5,000-fan arenas at Downtown Dunk Fest.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-lg pt-gutter-md border-t border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpjANRt4Z364U6WFAj6ygV_5q2FGb0WwVqGYDyYiwHWz7D135bgnjdsywm0A9dDOIlMSFHBGfWIYZfE0G0lho2TzdJx7HkIWVCENrMoqiiJ-Q-y4STFeS0rZIb4sX94hnZeRqb2CjPQPCbT1vv-ZUvTnDWXfB2mGVCx8P72zjq0epcE-uuRwiM7LSULXPolGzvSEYIz1bf7qgVw1x5kVCD_oK1mTta-EOR5YDVbC9rT3ddIMixdb0FXg" alt="Marcus Vance" class="w-10 h-10 rounded-full object-cover">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Marcus Vance</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Senior Culture Editor • 6 min read</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-md">
+                  <a href="../bounce-article/ArticleDetails.html?article=under-the-floodlights" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="group inline-flex items-center gap-gutter-md bg-brand-orange hover:bg-brand-orange-hover text-light-on-primary rounded-full pl-gutter-lg pr-gutter-xs py-gutter-xs transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Read Article</span>
+                    <span class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface inline-flex items-center justify-center transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5">
+                      <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                    </span>
+                  </a>
+                  <a href="../bounce-event-detail/EventDetails.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface underline underline-offset-4 transition-colors">
+                    <span data-design-text-token="label-md">View Event Bracket</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CATEGORY FILTERS + LATEST ARTICLES GRID -->
+      <section class="bg-light-surface pb-section">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-light-outline-variant pb-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Latest Dispatches</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+                Stories from the Court
+              </h2>
+            </div>
+
+            <!-- Interactive Category Pills -->
+            <div role="tablist" aria-label="Blog categories" class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-category="all" class="blog-filter-btn px-gutter-md py-gutter-sm rounded-full font-label text-label-md bg-brand-dark text-dark-on-surface transition-colors">All Stories</button>
+              <button type="button" data-category="culture" class="blog-filter-btn px-gutter-md py-gutter-sm rounded-full font-label text-label-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Basketball Culture</button>
+              <button type="button" data-category="training" class="blog-filter-btn px-gutter-md py-gutter-sm rounded-full font-label text-label-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Training &amp; Tips</button>
+              <button type="button" data-category="tournaments" class="blog-filter-btn px-gutter-md py-gutter-sm rounded-full font-label text-label-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Tournaments</button>
+              <button type="button" data-category="players" class="blog-filter-btn px-gutter-md py-gutter-sm rounded-full font-label text-label-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Player Stories</button>
+              <button type="button" data-category="community" class="blog-filter-btn px-gutter-md py-gutter-sm rounded-full font-label text-label-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Community</button>
+            </div>
+          </div>
+
+          <!-- 6-Article Grid -->
+          <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-xl items-stretch">
+
+            <!-- Article 1: Training & Tips -->
+            <article data-category="training" class="article-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col h-full">
+              <a href="../bounce-article/ArticleDetails.html?article=first-step-blueprint" class="block h-56 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrACFXEaCWVz9URMz43E4kGr6yv2Y8j-rSyjKpKv6N9_FG6wjZJdppjGmdyl583KnXm4i7VE1i9qNkuJSIC7JAWZmpge6OKqD3jUQ4cOV_LIFLJ45fMhEg600MDE4WoPxTiqe5xmjISl313BJVCvmDUw04am62mLIj0Rf5Bog1qTcfeoYyBXLJ_1TIHo07O7LKpir-s-aGsCINxS1U5EIBmbRLWC3kVgiaSA70ehb-9AUWn9WoR9GikuNCFDu7hD" alt="Athlete performing low-dribble agility drills on hardwood" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+              </a>
+              <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Training &amp; Tips</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 Jul 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                    The 12-Second Shot Clock: Conditioning Your First Step for 3v3
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Half-court pace leaves zero room for hesitation. Coach Malik breaks down three explosive deceleration drills.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">By Coach Malik</span>
+                  <a href="../bounce-article/ArticleDetails.html?article=first-step-blueprint" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">
+                    <span data-design-text-token="label-md">Read More</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 2: Player Stories -->
+            <article data-category="players" class="article-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col h-full">
+              <a href="../bounce-article/ArticleDetails.html?article=rooftop-to-finals" class="block h-56 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnDJNLGTr3EIt8ifMPXAT45_OOyDz2cpZM2w5PGbDf1eQi2_C94dPJQ0pqWkFBDIwhQ_xO6naMc4pKYVCD0rp2xcCoZBgTZcAwzBtcTWP9uKpWIl2i8RBhVt1mseP5C5urIUpscAWMcJLCUwHVgAyOHENLWhNCejR250C4wW9TBIGm6gExbZ7Pxruo_iHyQLWIWbqCmIwAtAWpvaFM2KODFq_DHuffGemIbpDJFg_4BzQaj2IAvyzPzfoajMUs" alt="Female basketball guard holding a leather ball on an urban rooftop court" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+              </a>
+              <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Player Stories</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">04 Jul 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                    From Rooftop Runs to the Finals: Elena Kova’s Unbeaten Streak
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    How an unseeded point guard from Oakland led her four-player squad through three straight weekend qualifiers.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">By Nadia Thorne</span>
+                  <a href="../bounce-article/ArticleDetails.html?article=rooftop-to-finals" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">
+                    <span data-design-text-token="label-md">Read More</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 3: Tournaments -->
+            <article data-category="tournaments" class="article-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col h-full">
+              <a href="../bounce-article/ArticleDetails.html?article=downtown-dunk-preview" class="block h-56 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzC5gK4oT5xKOMckW92_YxfutOriW3LC814sHq-BDN_KtA15wVEhRQ5OnswAfKvwYC7351rVfQXZ0jI8E920UMTc1ujoLwG7ocwtwZRuwP04TUsDwOnnmcNm_TpoaH6z-qnXdq2mxLtZsRRW3fL5saVAks9PCtWeKhHY5XzA0J57peWn9AnX0JBEmXSzTPZTCEUQk4m0o4OdJzRIDdQjn2hIlS6VBgLazltJL67fNqDXA4muapKWoEUYDt5A" alt="Basketball falling cleanly through an illuminated hoop net" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+              </a>
+              <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Tournaments</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">28 Jun 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                    Downtown Dunk Fest Preview: 32 Squads &amp; $15K on the Line
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Everything to know before tip-off in Yogyakarta—bracket seeding, dunk contest judges, and court-side schedule.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+                  <a href="../bounce-event-detail/EventDetails.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface underline underline-offset-2">See Event Details</a>
+                  <a href="../bounce-article/ArticleDetails.html?article=downtown-dunk-preview" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">
+                    <span data-design-text-token="label-md">Read More</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 4: Community -->
+            <article data-category="community" class="article-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col h-full">
+              <a href="../bounce-article/ArticleDetails.html?article=rebuilding-city-courts" class="block h-56 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrApCGwsbauQyQjkOtldLMDTRGUGyr97GANx_1gJplRXu_KOoUo-o28_RsCANiwBpe1_8TvIC4Hl27gNsliq9gcU5JgMS2mfjRb9Bx-P48_BSPRL5kfAHm6DjOxu5uZAynsym5mlS39kNE6diPe59rJTEusi81oOuCvuxOHDunvHHJU0X3G8HSPxxyWXenmLCjtkAB2clY9pIUZWQA0TLdRYxVSUv3UZs-LG3AIu_TCaYt6vbJKN05i2C2dXEL7Mrg" alt="Youth and adult athletes playing together on a sunlit community court" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+              </a>
+              <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Community</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">19 Jun 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                    48 Courts &amp; Counting: How BOUNCE Restores Local Blacktops
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Every tournament stop leaves behind fresh acrylic surfacing, breakaway rims, and free weekend youth clinics.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+                  <a href="../bounce-about/AboutBounce.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface underline underline-offset-2">Our Mission</a>
+                  <a href="../bounce-article/ArticleDetails.html?article=rebuilding-city-courts" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">
+                    <span data-design-text-token="label-md">Read More</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 5: Basketball Culture -->
+            <article data-category="culture" class="article-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col h-full">
+              <a href="../bounce-article/ArticleDetails.html?article=two-balls-one-rhythm" class="block h-56 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq4_F3-pFcqgcGm-RiO-K3iEWxJpG6ny6mnJtDYqVxg0as6qEwvVkk-Nk_aSq0sMQ3OmBq2C8B-FyPAzwiOhxwugALxkdhHsDmX-mGNsOPQh8RnAe7ibypvKBjij9iFCCoYIqkMf1RY3_ODNt_7QjsbLiCrJX3s-Gz-vDFrbuy17UHy3v9_dFUz1ydTEK4hMiPz886Iivg-IXB6QPBnqJ6YTikn_5crFQV4nTJZ001_T7MCjYJ52VLV2OKRSgItRnQ" alt="Two leather basketballs held up against a deep blue sky" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+              </a>
+              <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Basketball Culture</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">11 Jun 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                    Leather &amp; Concrete: Designing Gear Built for Outdoor Grit
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Why composite pebble depth and heavyweight mesh matter when playing four straight games in summer heat.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+                  <a href="../bounce-shop/BounceShop.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface underline underline-offset-2">Explore Gear</a>
+                  <a href="../bounce-article/ArticleDetails.html?article=two-balls-one-rhythm" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">
+                    <span data-design-text-token="label-md">Read More</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 6: Tournaments -->
+            <article data-category="tournaments" class="article-card bg-light-surface-container-low rounded-xl overflow-hidden flex flex-col h-full">
+              <a href="../bounce-article/ArticleDetails.html?article=pacific-rim-5v5" class="block h-56 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDagCwvm0_ULhVFT4-Plf14_r7zWyaqp7nek1Prz-8wnu12sDSkmhj1zgsWfk1qdCepRc9j_cm1B0HH2qc0NafLjH46qUf53WjInljfthzQ-zCr6b6c1O7OHgZKgDwO_KSiQovmjaojFMyR_k4RXWfTYGZV_MCysmOblgBXJUPxjx9RWUUBfXw5v9yG5S2YuitqKJdFKFzu1jOvislvcuBRysvbFbNk_fcxH3Gk_pEZbZderrw_g8tnH-M" alt="Indoor 5v5 basketball championship game under arena lights" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+              </a>
+              <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Tournaments</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">02 Jun 2025</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                    Inside Tokyo’s Shibuya Arena: Scouting the 5v5 Full-Court Field
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Sixteen invited squads bring disciplined half-court sets and full-court press pressure to our August stop.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+                  <a href="../bounce-events/BounceEvents.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface underline underline-offset-2">All Tournaments</a>
+                  <a href="../bounce-article/ArticleDetails.html?article=pacific-rim-5v5" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">
+                    <span data-design-text-token="label-md">Read More</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER / COMMUNITY CTA -->
+      <section class="bg-brand-orange py-section text-light-on-primary">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="bg-light-surface text-light-on-surface rounded-xl p-gutter-xl md:p-gutter-2xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Stay Courtside</span>
+              <h2 data-design-text-token="headline-xl" class="font-headline text-headline-xl-mobile md:text-headline-xl text-light-on-surface text-balance">
+                Get every bracket drop,
+                <span class="text-muted-ink">player profile, and training breakdown.</span>
+              </h2>
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <form id="newsletter-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+                <label for="newsletter-email" class="sr-only">Email address</label>
+                <input id="newsletter-email" type="email" required placeholder="Enter your email..." class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand-orange focus:ring-brand-orange">
+                <button type="submit" class="group inline-flex items-center justify-center gap-gutter-md bg-brand-orange hover:bg-brand-orange-hover text-light-on-primary rounded-full pl-gutter-lg pr-gutter-xs py-gutter-xs transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Subscribe</span>
+                  <span class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface inline-flex items-center justify-center transition-transform duration-state-change group-hover:translate-x-0.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                  </span>
+                </button>
+              </form>
+              <p id="newsletter-status" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Weekly dispatches every Thursday. Zero spam—just hoops.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="bg-brand-dark text-dark-on-surface pt-section pb-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-gutter-2xl border-b border-dark-outline-variant">
+
+          <div class="lg:col-span-4 flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md uppercase text-dark-on-surface tracking-tight">BOUNCE</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-xs text-pretty">
+                Get ready for fast breaks, buzzer beaters, and slam dunks that shake the rim. Follow live updates and see which team dominates the court this season.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Social media</span>
+              <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-sm">
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Facebook</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Instagram</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Youtube</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">Dribbble</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+                <a href="#footer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors"><span data-design-text-token="body-sm">LinkedIn</span><span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col items-start gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Pages</h3>
+            <a href="../bounce-landing/BounceLanding.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Home</span></a>
+            <a href="../bounce-about/AboutBounce.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">About</span></a>
+            <a href="../bounce-events/BounceEvents.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Event</span></a>
+            <a href="../bounce-shop/BounceShop.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Shop</span></a>
+            <a href="../bounce-blog/BounceBlog.html" class="relative inline-block py-gutter-xs font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-brand-orange after:scale-x-0 after:origin-left after:transition-transform after:duration-surface-enter hover:after:scale-x-100"><span data-design-text-token="label-md">Blog</span></a>
+          </div>
+
+          <div class="lg:col-span-3 grid grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-lg">
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Address</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">476 Sandtown, California 94001, USA</p>
+              </div>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Phone</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">(888) 456 7890</p>
+              </div>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Email</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">hello@bouncehoops.com</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface mb-gutter-xs">Utility pages</h3>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">License</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">Changelog</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">Password protected</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">404</span></a>
+              <a href="#footer" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="body-sm">Style guide</span></a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <div class="relative rounded-lg overflow-hidden h-52 bg-dark-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzgDXxxybjk3SZHIJqKgZumlYnj15_b92PTur2R1xzT78XG7hXNwooVtPXRvGDg1bQ4wEowTmii3Qh5kbpeaKexYDNKbJLhJODpc7ghikBT_XLOMiD4B6wpegVSJf34FUPUJgTRzMRCDfi3mIAYGt-zduXGwOZBiF9w_J7KhT7QfEephwlPZDa0Q81UUa5A8L6jqdzqD7Gp7ut7Wc2_bz2opQo5R2u67c9JKmCRerU8Fij_K18KA9VKyI" alt="Urban outdoor basketball hoop at golden hour" class="w-full h-full object-cover">
+              <a href="../bounce-events/BounceEvents.html" class="group absolute bottom-gutter-md left-gutter-md inline-flex items-center gap-gutter-md bg-light-surface hover:bg-light-surface-container-low text-light-on-surface rounded-full pl-gutter-md pr-gutter-xs py-gutter-xs transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Contact Us</span>
+                <span class="w-7 h-7 rounded-full bg-brand-orange text-light-on-primary inline-flex items-center justify-center transition-transform duration-state-change group-hover:translate-x-0.5">
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md pt-gutter-lg text-dark-on-surface-variant font-body text-body-sm">
+          <span data-design-text-token="body-sm">© 2026 BOUNCE. All Rights Reserved.</span>
+          <span data-design-text-token="body-sm">International Basketball Tournament Series</span>
+        </div>
+
+        <div class="mt-gutter-xl select-none overflow-hidden text-center">
+          <span data-design-text-token="display-xl" class="block font-display text-display-xl-mobile sm:text-headline-xl lg:text-display-xl uppercase tracking-tight bg-gradient-to-b from-dark-on-surface/50 via-dark-on-surface/15 to-transparent bg-clip-text text-transparent leading-none">
+            BOUNCE
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', () => {
+          const isOpen = !menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const filterBtns = document.querySelectorAll('.blog-filter-btn');
+      const cards = document.querySelectorAll('.article-card');
+
+      filterBtns.forEach((filterBtn) => {
+        filterBtn.addEventListener('click', () => {
+          const cat = filterBtn.getAttribute('data-category');
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-brand-dark', 'text-dark-on-surface');
+            b.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          filterBtn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+          filterBtn.classList.add('bg-brand-dark', 'text-dark-on-surface');
+
+          cards.forEach((card) => {
+            const cardCat = card.getAttribute('data-category');
+            if (cat === 'all' || cardCat === cat) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const form = document.getElementById('newsletter-form');
+      const status = document.getElementById('newsletter-status');
+      const emailInput = document.getElementById('newsletter-email');
+      if (form && status && emailInput) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          status.textContent = 'Subscribed! Check your inbox for Volume 04.';
+          status.classList.remove('text-light-on-surface-variant');
+          status.classList.add('text-light-primary', 'font-medium');
+          emailInput.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
