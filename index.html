@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOUNCE — Basketball Tournament &amp; Sports Experience</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-container">
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a class="brand-link" href="index.html" aria-label="BOUNCE home">
+            BOUNCE
+          </a>
+
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link is-active" href="index.html" aria-current="page">
+                Home
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="pages/about.html">
+                About
+              </a>
+            </li>
+            <li>
+              <a class="nav-link nav-link--dropdown" href="pages/events.html">
+                Event
+                <svg
+                  class="icon icon--chevron-down"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6">
+                  </path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="pages/shop.html">
+                Shop
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="pages/blog.html">
+                Blog
+              </a>
+            </li>
+          </ul>
+
+          <div class="header-actions">
+            <a
+              class="cart-button"
+              href="pages/shop.html"
+              aria-label="Shopping cart, 2 items"
+            >
+              <svg
+                class="icon icon--shopping-cart"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18">
+                </path>
+                <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25">
+                </path>
+                <circle cx="18" cy="20" r="2">
+                </circle>
+                <circle cx="8" cy="20" r="2">
+                </circle>
+              </svg>
+              <span class="cart-badge">2</span>
+            </a>
+
+            <a
+              class="pill-button pill-button--light header-cta"
+              href="pages/events.html"
+            >
+              <span>Start Your Journey</span>
+              <span class="pill-button__badge">
+                <svg
+                  class="icon icon--arrow-up-right"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M7 7h10v10">
+                  </path>
+                  <path d="M7 17 17 7">
+                  </path>
+                </svg>
+              </span>
+            </a>
+
+            <button
+              id="mobile-menu-btn"
+              class="menu-button"
+              type="button"
+              aria-label="Open menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              <svg
+                class="icon icon--menu"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M4 5h16">
+                </path>
+                <path d="M4 12h16">
+                </path>
+                <path d="M4 19h16">
+                </path>
+              </svg>
+              <svg
+                class="icon icon--x"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18">
+                </path>
+                <path d="m6 6 12 12">
+                </path>
+              </svg>
+            </button>
+          </div>
+        </nav>
+
+        <div id="mobile-menu" class="mobile-menu" hidden>
+          <ul class="mobile-nav-list">
+            <li>
+              <a class="mobile-nav-link is-active" href="index.html">
+                Home
+              </a>
+            </li>
+            <li>
+              <a class="mobile-nav-link" href="pages/about.html">
+                About
+              </a>
+            </li>
+            <li>
+              <a class="mobile-nav-link" href="pages/events.html">
+                Event
+              </a>
+            </li>
+            <li>
+              <a class="mobile-nav-link" href="pages/shop.html">
+                Shop
+              </a>
+            </li>
+            <li>
+              <a class="mobile-nav-link" href="pages/blog.html">
+                Blog
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-wordmark-wrap" aria-hidden="true">
+            <span class="hero-wordmark">BOUNCE</span>
+          </div>
+
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <h2 class="headline-md">
+                Organize &amp; Join Basketball Tournaments
+              </h2>
+              <p class="body-md hero-copy-text">
+                Get ready for fast breaks, buzzer beaters, and slam dunks that
+                shake the rim. Follow live updates and see which team dominates
+                the court this season.
+              </p>
+              <a
+                class="pill-button pill-button--light"
+                href="pages/events.html"
+              >
+                <span>Get Started</span>
+                <span class="pill-button__badge">
+                  <svg
+                    class="icon icon--arrow-up-right"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10">
+                    </path>
+                    <path d="M7 17 17 7">
+                    </path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <div class="hero-cutout">
+              <img
+                src="assets/images/tournament_taped_fingers_ball.png"
+                alt="Player hand with athletic finger tape holding an orange leather basketball"
+              >
+            </div>
+
+            <div class="hero-video-wrap">
+              <div class="hero-video-card">
+                <video
+                  class="hero-video"
+                  src="assets/media/bounce-hero.mp4"
+                  poster="assets/images/tournament_two_balls_sky.jpg"
+                  playsinline
+                  preload="none"
+                ></video>
+                <button
+                  id="hero-play-btn"
+                  class="hero-play-button"
+                  type="button"
+                  aria-label="Play tournament highlight reel"
+                >
+                  <svg
+                    class="icon icon--play"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="main-content">
+      <section id="about" class="section section--white">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-editorial reveal">
+              <div class="about-image-frame">
+                <img
+                  src="assets/images/tournament_ribbed_glass_ball.jpg"
+                  alt="Minimalist editorial composition of a basketball behind ribbed glass"
+                >
+              </div>
+              <p class="body-md about-copy">
+                Get ready for fast breaks, buzzer beaters, and slam dunks that
+                shake the rim. Follow live updates and see which team dominates
+                the court this season.
+              </p>
+              <a
+                class="pill-button pill-button--orange"
+                href="pages/about.html"
+              >
+                <span>Learn More</span>
+                <span class="pill-button__badge">
+                  <svg
+                    class="icon icon--arrow-up-right"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10">
+                    </path>
+                    <path d="M7 17 17 7">
+                    </path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <div class="about-content reveal">
+              <div class="section-kicker">
+                <span class="section-kicker__number">01</span>
+                <span class="section-kicker__label">About Us</span>
+              </div>
+
+              <h2 class="headline-xl about-heading">
+                Dive into the world of thrilling basketball tournaments
+                <span class="text-muted">from neighbourhood courts to pro-level matchups.</span>
+                <span class="heading-icon">
+                  <svg
+                    class="icon icon--circle-dot"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="1">
+                    </circle>
+                    <circle cx="12" cy="12" r="10">
+                    </circle>
+                  </svg>
+                </span>
+              </h2>
+
+              <div class="stat-grid">
+                <article class="stat-card">
+                  <strong class="headline-lg stat-value">100%</strong>
+                  <p class="body-sm stat-copy">
+                    Safety Certified Instructors across all activities
+                  </p>
+                </article>
+                <article class="stat-card">
+                  <strong class="headline-lg stat-value">5,000+</strong>
+                  <p class="body-sm stat-copy">
+                    5-Star Reviews from real court adventurers
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="events" class="section section--white">
+        <div class="container">
+          <div class="events-grid">
+            <div class="events-left reveal">
+              <div class="events-intro">
+                <div class="avatar-stack" aria-label="Tournament participants">
+                  <img
+                    class="avatar"
+                    src="assets/images/avatar_player_1.jpg"
+                    alt="Tournament participant"
+                  >
+                  <img
+                    class="avatar"
+                    src="assets/images/avatar_player_2.jpg"
+                    alt="Tournament participant"
+                  >
+                  <img
+                    class="avatar"
+                    src="assets/images/avatar_player_3.jpg"
+                    alt="Tournament participant"
+                  >
+                </div>
+
+                <h2 class="headline-lg">
+                  Downtown Dunk Fest: The Ultimate Showdown!
+                </h2>
+                <p class="body-md">
+                  Get ready for fast breaks, buzzer beaters, and slam dunks that
+                  shake the rim. Follow live updates and see which team dominates
+                  the court this season.
+                </p>
+
+                <a
+                  class="pill-button pill-button--orange"
+                  href="pages/event-details.html"
+                >
+                  <span>Join With Us</span>
+                  <span class="pill-button__badge">
+                    <svg
+                      class="icon icon--arrow-up-right"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 7h10v10">
+                      </path>
+                      <path d="M7 17 17 7">
+                      </path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+
+              <div class="category-grid">
+                <article class="category-card">
+                  <div class="category-card__header">
+                    <span class="category-icon">
+                      <svg
+                        class="icon icon--circle-dot"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="1">
+                        </circle>
+                        <circle cx="12" cy="12" r="10">
+                        </circle>
+                      </svg>
+                    </span>
+                    <h3 class="title-md">Basketball</h3>
+                  </div>
+                  <div class="category-meta">
+                    <span class="body-sm">Friday</span>
+                    <span class="label-sm tabular-nums">14:00 - 16:00</span>
+                  </div>
+                  <a class="category-button" href="pages/events.html">
+                    <span class="label-md">Play Now</span>
+                    <svg
+                      class="icon icon--arrow-right"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14">
+                      </path>
+                      <path d="m12 5 7 7-7 7">
+                      </path>
+                    </svg>
+                  </a>
+                </article>
+
+                <a class="category-card category-card--orange" href="pages/events.html">
+                  <div class="category-card__header">
+                    <span class="category-icon category-icon--light">
+                      <svg
+                        class="icon icon--circle-dot-dashed"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M10.1 2.18a9.93 9.93 0 0 1 3.8 0">
+                        </path>
+                        <path d="M17.6 3.71a9.95 9.95 0 0 1 2.69 2.7">
+                        </path>
+                        <path d="M21.82 10.1a9.93 9.93 0 0 1 0 3.8">
+                        </path>
+                        <path d="M20.29 17.6a9.95 9.95 0 0 1-2.7 2.69">
+                        </path>
+                        <path d="M13.9 21.82a9.94 9.94 0 0 1-3.8 0">
+                        </path>
+                        <path d="M6.4 20.29a9.95 9.95 0 0 1-2.69-2.7">
+                        </path>
+                        <path d="M2.18 13.9a9.93 9.93 0 0 1 0-3.8">
+                        </path>
+                        <path d="M3.71 6.4a9.95 9.95 0 0 1 2.7-2.69">
+                        </path>
+                        <circle cx="12" cy="12" r="1">
+                        </circle>
+                      </svg>
+                    </span>
+                    <h3 class="title-md">Tennis</h3>
+                  </div>
+                  <div class="category-meta">
+                    <span class="body-sm">Saturday</span>
+                    <span class="label-sm tabular-nums">14:00 - 16:00</span>
+                  </div>
+                  <span class="category-button category-button--light">
+                    <span class="label-md">Play Now</span>
+                    <svg
+                      class="icon icon--arrow-right"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14">
+                      </path>
+                      <path d="m12 5 7 7-7 7">
+                      </path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div class="featured-event reveal">
+              <img
+                class="featured-event__image"
+                src="assets/images/featured_event_dunk.jpg"
+                alt="Orange leather basketball arcing toward the rim at dusk"
+              >
+              <div class="featured-event__overlay">
+                <div>
+                  <h3 class="title-lg">Let's join our event</h3>
+                  <p class="body-sm">Yogyakarta • 21 July 2025</p>
+                </div>
+                <div class="countdown-block">
+                  <span class="label-md">Register before :</span>
+                  <div class="countdown">
+                    <span class="countdown-item">6d</span>
+                    <span class="countdown-item">23h</span>
+                    <span class="countdown-item">15m</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="showcase" class="section section--white">
+        <div class="container">
+          <div class="showcase-header reveal">
+            <div class="section-kicker">
+              <span class="section-kicker__number section-kicker__number--dark">02</span>
+              <span class="section-kicker__label">Adventure</span>
+            </div>
+            <h2 class="headline-xl">
+              Collect memories, not things. Adventure is your real wealth
+            </h2>
+          </div>
+
+          <div class="showcase-list">
+            <article class="showcase-card reveal">
+              <div class="showcase-media">
+                <img
+                  src="assets/images/court_terracotta_ball.jpg"
+                  alt="Basketball resting on a terracotta outdoor court"
+                >
+              </div>
+              <div class="showcase-content">
+                <span class="label-sm showcase-label">01 / Court Expeditions</span>
+                <h3 class="headline-md">Guided outdoor adventures</h3>
+                <p class="body-md">
+                  Explore open-air streetball courts, regional qualifiers, and
+                  pro-led conditioning sessions built for every skill tier.
+                </p>
+                <ul class="check-list">
+                  <li>
+                    <svg
+                      class="icon icon--circle-check"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10">
+                      </circle>
+                      <path d="m16 9-5.5 5.5L8 12">
+                      </path>
+                    </svg>
+                    <span>Certified court coaches</span>
+                  </li>
+                  <li>
+                    <svg
+                      class="icon icon--circle-check"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10">
+                      </circle>
+                      <path d="m16 9-5.5 5.5L8 12">
+                      </path>
+                    </svg>
+                    <span>Full-gear tournament kits</span>
+                  </li>
+                </ul>
+                <a
+                  class="pill-button pill-button--orange"
+                  href="pages/events.html"
+                >
+                  <span>Get Started</span>
+                  <span class="pill-button__badge">
+                    <svg
+                      class="icon icon--arrow-up-right"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 7h10v10">
+                      </path>
+                      <path d="M7 17 17 7">
+                      </path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </article>
+
+            <article class="showcase-card showcase-card--reverse reveal">
+              <div class="showcase-content">
+                <span class="label-sm showcase-label">02 / Multi-Sport Turf</span>
+                <h3 class="headline-md">Stadium turf &amp; field series</h3>
+                <p class="body-md">
+                  Cross-train across championship grass pitches and multi-sport
+                  athletic complexes with live scoring and team analytics.
+                </p>
+                <ul class="check-list">
+                  <li>
+                    <svg
+                      class="icon icon--circle-check"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10">
+                      </circle>
+                      <path d="m16 9-5.5 5.5L8 12">
+                      </path>
+                    </svg>
+                    <span>Regulation stadium pitches</span>
+                  </li>
+                  <li>
+                    <svg
+                      class="icon icon--circle-check"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10">
+                      </circle>
+                      <path d="m16 9-5.5 5.5L8 12">
+                      </path>
+                    </svg>
+                    <span>Weekend league brackets</span>
+                  </li>
+                </ul>
+                <a
+                  class="pill-button pill-button--orange"
+                  href="pages/events.html"
+                >
+                  <span>Get Started</span>
+                  <span class="pill-button__badge">
+                    <svg
+                      class="icon icon--arrow-up-right"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 7h10v10">
+                      </path>
+                      <path d="M7 17 17 7">
+                      </path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+              <div class="showcase-media">
+                <img
+                  src="assets/images/football_turf.jpg"
+                  alt="Football resting on lush green stadium turf"
+                >
+              </div>
+            </article>
+
+            <article class="showcase-card reveal">
+              <div class="showcase-media">
+                <img
+                  src="assets/images/adventure_court_training.jpg"
+                  alt="Scenic outdoor basketball court overlooking mountain peaks at sunset"
+                >
+              </div>
+              <div class="showcase-content">
+                <span class="label-sm showcase-label">03 / Destination Camps</span>
+                <h3 class="headline-md">Air &amp; altitude experiences</h3>
+                <p class="body-md">
+                  Elevate your game at scenic mountain-view courts combining
+                  high-altitude endurance drills with unforgettable destination
+                  travel.
+                </p>
+                <ul class="check-list">
+                  <li>
+                    <svg
+                      class="icon icon--circle-check"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10">
+                      </circle>
+                      <path d="m16 9-5.5 5.5L8 12">
+                      </path>
+                    </svg>
+                    <span>Scenic destination courts</span>
+                  </li>
+                  <li>
+                    <svg
+                      class="icon icon--circle-check"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10">
+                      </circle>
+                      <path d="m16 9-5.5 5.5L8 12">
+                      </path>
+                    </svg>
+                    <span>Recovery &amp; travel lodging</span>
+                  </li>
+                </ul>
+                <a
+                  class="pill-button pill-button--orange"
+                  href="pages/events.html"
+                >
+                  <span>Get Started</span>
+                  <span class="pill-button__badge">
+                    <svg
+                      class="icon icon--arrow-up-right"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 7h10v10">
+                      </path>
+                      <path d="M7 17 17 7">
+                      </path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="packages" class="section section--white">
+        <div class="container">
+          <div class="packages-grid">
+            <div class="package-media reveal">
+              <img
+                src="assets/images/showcase_basketball_sky.jpg"
+                alt="Two textured basketballs framed against open sky"
+              >
+            </div>
+
+            <div class="package-content reveal">
+              <h2 class="headline-lg">
+                Adventure your way, pick a plan or personalize the ride.
+              </h2>
+
+              <div class="accordion">
+                <details class="accordion-item is-open" name="package-group" open>
+                  <summary class="accordion-summary">
+                    <span class="title-md">Weekend Trail Packages</span>
+                    <span class="accordion-icon" data-accordion-icon aria-hidden="true">
+                      <svg
+                        class="icon accordion-icon__minus"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14">
+                        </path>
+                      </svg>
+                      <svg
+                        class="icon accordion-icon__plus"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14">
+                        </path>
+                        <path d="M12 5v14">
+                        </path>
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="accordion-panel">
+                    <p class="body-md">
+                      Full-weekend 3v3 tournament brackets, pro-led shooting
+                      clinics, court-side recovery lounges, and custom team
+                      jerseys ready for tip-off.
+                    </p>
+                    <a
+                      class="pill-button pill-button--light"
+                      href="pages/shop.html"
+                    >
+                      <span>Explore All</span>
+                      <span class="pill-button__badge">
+                        <svg
+                          class="icon icon--arrow-up-right"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7h10v10">
+                          </path>
+                          <path d="M7 17 17 7">
+                          </path>
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </details>
+
+                <details class="accordion-item" name="package-group">
+                  <summary class="accordion-summary">
+                    <span class="title-md">Family Adventure Combos</span>
+                    <span class="accordion-icon" data-accordion-icon aria-hidden="true">
+                      <svg
+                        class="icon accordion-icon__minus"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14">
+                        </path>
+                      </svg>
+                      <svg
+                        class="icon accordion-icon__plus"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14">
+                        </path>
+                        <path d="M12 5v14">
+                        </path>
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="accordion-panel">
+                    <p class="body-md">
+                      All-ages court passes, youth skills challenges, and
+                      weekend spectator hospitality designed for families.
+                    </p>
+                    <a
+                      class="pill-button pill-button--light"
+                      href="pages/shop.html"
+                    >
+                      <span>Explore All</span>
+                      <span class="pill-button__badge">
+                        <svg
+                          class="icon icon--arrow-up-right"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7h10v10">
+                          </path>
+                          <path d="M7 17 17 7">
+                          </path>
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </details>
+
+                <details class="accordion-item" name="package-group">
+                  <summary class="accordion-summary">
+                    <span class="title-md">Corporate Team-Building</span>
+                    <span class="accordion-icon" data-accordion-icon aria-hidden="true">
+                      <svg
+                        class="icon accordion-icon__minus"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14">
+                        </path>
+                      </svg>
+                      <svg
+                        class="icon accordion-icon__plus"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14">
+                        </path>
+                        <path d="M12 5v14">
+                        </path>
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="accordion-panel">
+                    <p class="body-md">
+                      Private arena rentals, referee-officiated company leagues,
+                      and custom team kits built for high-energy offsites.
+                    </p>
+                    <a
+                      class="pill-button pill-button--light"
+                      href="pages/shop.html"
+                    >
+                      <span>Explore All</span>
+                      <span class="pill-button__badge">
+                        <svg
+                          class="icon icon--arrow-up-right"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7h10v10">
+                          </path>
+                          <path d="M7 17 17 7">
+                          </path>
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </details>
+
+                <details class="accordion-item" name="package-group">
+                  <summary class="accordion-summary">
+                    <span class="title-md">Solo &amp; Group Expeditions</span>
+                    <span class="accordion-icon" data-accordion-icon aria-hidden="true">
+                      <svg
+                        class="icon accordion-icon__minus"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14">
+                        </path>
+                      </svg>
+                      <svg
+                        class="icon accordion-icon__plus"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14">
+                        </path>
+                        <path d="M12 5v14">
+                        </path>
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="accordion-panel">
+                    <p class="body-md">
+                      Drop into open-run matchups as a free agent or register
+                      your full squad for regional championship stops.
+                    </p>
+                    <a
+                      class="pill-button pill-button--light"
+                      href="pages/shop.html"
+                    >
+                      <span>Explore All</span>
+                      <span class="pill-button__badge">
+                        <svg
+                          class="icon icon--arrow-up-right"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7h10v10">
+                          </path>
+                          <path d="M7 17 17 7">
+                          </path>
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cta" class="section section--orange">
+        <div class="container">
+          <div class="cta-grid">
+            <div class="cta-card cta-card--light reveal">
+              <h2 class="headline-xl">
+                Longing for freedom? Book now and escape to the wild
+                <span class="text-muted">where nature speaks in rivers and mountain winds</span>
+              </h2>
+
+              <div class="cta-card__body">
+                <p class="body-md">
+                  Get ready for fast breaks, buzzer beaters, and slam dunks that
+                  shake the rim. Follow live updates and see which team dominates
+                  the court this season.
+                </p>
+
+                <div class="cta-actions">
+                  <a
+                    class="pill-button pill-button--orange"
+                    href="pages/contact.html"
+                  >
+                    <span>Contact Us</span>
+                    <span class="pill-button__badge">
+                      <svg
+                        class="icon icon--arrow-up-right"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 7h10v10">
+                        </path>
+                        <path d="M7 17 17 7">
+                        </path>
+                      </svg>
+                    </span>
+                  </a>
+                  <a
+                    class="pill-button pill-button--dark"
+                    href="pages/events.html"
+                  >
+                    <span>Explore All</span>
+                    <span class="pill-button__badge">
+                      <svg
+                        class="icon icon--arrow-up-right"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 7h10v10">
+                        </path>
+                        <path d="M7 17 17 7">
+                        </path>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="cta-photo reveal">
+              <img
+                class="cta-photo__image"
+                src="assets/images/minimal_backboard_court.jpg"
+                alt="Minimalist orange basketball backboard and court floor"
+              >
+
+              <div class="reviews-pill">
+                <div class="avatar-stack avatar-stack--small">
+                  <img
+                    class="avatar"
+                    src="assets/images/avatar_player_1.jpg"
+                    alt="Reviewer"
+                  >
+                  <img
+                    class="avatar"
+                    src="assets/images/avatar_player_2.jpg"
+                    alt="Reviewer"
+                  >
+                  <img
+                    class="avatar"
+                    src="assets/images/avatar_player_3.jpg"
+                    alt="Reviewer"
+                  >
+                </div>
+                <span class="label-sm tabular-nums">5k+ Reviews</span>
+              </div>
+
+              <div class="cta-watermark" aria-hidden="true">
+                <span>BOUNCE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand__intro">
+              <span class="footer-brand__wordmark">BOUNCE</span>
+              <p class="body-sm">
+                Get ready for fast breaks, buzzer beaters, and slam dunks that
+                shake the rim. Follow live updates and see which team dominates
+                the court this season.
+              </p>
+            </div>
+
+            <div class="footer-social">
+              <h3 class="label-lg">Social media</h3>
+              <div class="footer-social__links">
+                <a href="#footer">
+                  <span>Facebook</span>
+                  <svg
+                    class="icon icon--arrow-up-right"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10">
+                    </path>
+                    <path d="M7 17 17 7">
+                    </path>
+                  </svg>
+                </a>
+                <a href="#footer">
+                  <span>Instagram</span>
+                  <svg
+                    class="icon icon--arrow-up-right"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10">
+                    </path>
+                    <path d="M7 17 17 7">
+                    </path>
+                  </svg>
+                </a>
+                <a href="#footer">
+                  <span>Youtube</span>
+                  <svg
+                    class="icon icon--arrow-up-right"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10">
+                    </path>
+                    <path d="M7 17 17 7">
+                    </path>
+                  </svg>
+                </a>
+                <a href="#footer">
+                  <span>Dribbble</span>
+                  <svg
+                    class="icon icon--arrow-up-right"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10">
+                    </path>
+                    <path d="M7 17 17 7">
+                    </path>
+                  </svg>
+                </a>
+                <a href="#footer">
+                  <span>LinkedIn</span>
+                  <svg
+                    class="icon icon--arrow-up-right"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10">
+                    </path>
+                    <path d="M7 17 17 7">
+                    </path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <h3 class="label-lg">Pages</h3>
+            <a class="footer-link" href="index.html">Home</a>
+            <a class="footer-link" href="pages/about.html">About</a>
+            <a class="footer-link" href="pages/events.html">Event</a>
+            <a class="footer-link" href="pages/shop.html">Shop</a>
+            <a class="footer-link" href="pages/blog.html">Blog</a>
+          </nav>
+
+          <div class="footer-info">
+            <div class="footer-utilities">
+              <div>
+                <h3 class="label-lg">Address</h3>
+                <p class="body-sm">476 Sandtown, California 94001, USA</p>
+              </div>
+              <div>
+                <h3 class="label-lg">Phone</h3>
+                <p class="body-sm tabular-nums">(888) 456 7890</p>
+              </div>
+              <div>
+                <h3 class="label-lg">Email</h3>
+                <p class="body-sm">hello@bouncehoops.com</p>
+              </div>
+            </div>
+
+            <div class="footer-more">
+              <h3 class="label-lg">Utility pages</h3>
+              <a class="footer-small-link" href="#footer">License</a>
+              <a class="footer-small-link" href="#footer">Changelog</a>
+              <a class="footer-small-link" href="#footer">Password protected</a>
+              <a class="footer-small-link" href="#footer">404</a>
+              <a class="footer-small-link" href="#footer">Style guide</a>
+            </div>
+          </div>
+
+          <div class="footer-location">
+            <img
+              src="assets/images/footer_hoop_city.jpg"
+              alt="Urban outdoor basketball hoop at golden hour"
+            >
+            <a class="pill-button pill-button--light" href="pages/contact.html">
+              <span>Contact Us</span>
+              <span class="pill-button__badge">
+                <svg
+                  class="icon icon--arrow-up-right"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M7 7h10v10">
+                  </path>
+                  <path d="M7 17 17 7">
+                  </path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="body-sm">© 2026 BOUNCE. All Rights Reserved.</p>
+          <p class="body-sm">International Basketball Tournament Series</p>
+        </div>
+
+        <div class="footer-wordmark" aria-hidden="true">
+          <span>BOUNCE</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div
+    id="video-modal"
+    class="video-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="video-modal-title"
+    hidden
+  >
+    <div class="video-modal__card">
+      <div class="video-modal__header">
+        <h3 id="video-modal-title" class="title-lg">2025 Season Highlights</h3>
+        <button
+          id="close-video-modal"
+          class="modal-close-button"
+          type="button"
+          aria-label="Close highlight modal"
+        >
+          <svg
+            class="icon icon--x"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18">
+            </path>
+            <path d="m6 6 12 12">
+            </path>
+          </svg>
+        </button>
+      </div>
+      <div class="video-modal__media">
+        <video
+          id="modal-video"
+          src="assets/media/bounce-hero.mp4"
+          poster="assets/images/tournament_two_balls_sky.jpg"
+          controls
+          playsinline
+          preload="none"
+        ></video>
+      </div>
+      <p class="body-sm">
+        Watch the top dunks, buzzer-beaters, and championship moments from our
+        regional streetball qualifiers.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
